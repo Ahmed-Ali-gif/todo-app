@@ -2,24 +2,12 @@ const inpt = document.querySelector("#inpt");
 const btn = document.querySelector(".btn");
 const listBox = document.querySelector(".listBox");
 const message = document.querySelector(".message");
-// let arr = [];
-// btn.addEventListener("click",()=>{
-//   arr.push(inpt.value)
-//   arr = [...new Set(arr)]
-//   console.log(arr);
-//   localStorage.setItem("list", arr)
-//   let li = document.createElement("li")
-//   li.innerText = inpt.value;
-//   li.classList.add("list")
-//   box.append(li)
-//   localStorage.setItem("arrayItems", JSON.stringify(arr))
-// })
 let storeTasks = [];
 let gettingData;
 let li;
 const getInptValue = () => {
   if (inpt.value.length > 30) {
-    message.innerText = "30 characters limt";
+    message.innerText = "30 characters limit";
   } else {
     // store tasks in an array
     storeTasks.push(inpt.value);
@@ -32,7 +20,7 @@ const getInptValue = () => {
     
     let value = inpt.value.trim();
     li = document.createElement("li");
-    li.innerHTML = `${value} <button class="dlelteBtn">Delete</button>`;
+    li.innerHTML = `${value} <button class="deleteBtn">Delete</button>`;
     li.classList.add("list");
     listBox.append(li);
   }
@@ -44,7 +32,7 @@ btn.addEventListener("click", () => {
 });
 
 const removeBtn = (e) => {
- if( e.target.classList.contains("dlelteBtn")){
+ if( e.target.classList.contains("deleteBtn")){
     e.target.parentElement.remove();
   }
 };
